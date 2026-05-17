@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Personal Information - Workday Apply</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; }
+    input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Personal Information</h1>
+  <p>Step 1 of 4</p>
+
+  <div class="field">
+    <label for="given-name">Given Name</label>
+    <input id="given-name" name="givenName" type="text" required />
+  </div>
+
+  <div class="field">
+    <label for="surname">Surname</label>
+    <input id="surname" name="surname" type="text" required />
+  </div>
+
+  <div class="field">
+    <label for="email-addr">Email Address</label>
+    <input id="email-addr" name="email" type="email" required />
+  </div>
+
+  <div class="field">
+    <label for="phone-num">Phone Number</label>
+    <input id="phone-num" name="phone" type="tel" />
+  </div>
+
+  <div class="field">
+    <label for="location-city">Current Location</label>
+    <input id="location-city" name="location" type="text" />
+  </div>
+
+  <button type="button" id="next-btn">Continue</button>
+</body>
+</html>

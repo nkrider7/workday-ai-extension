@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Custom Dropdown - Workday Apply</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; }
+    [role="listbox"] { border: 1px solid #ccc; display: none; margin-top: 4px; }
+    [role="listbox"].open { display: block; }
+    [role="option"] { padding: 8px; cursor: pointer; }
+    [role="option"]:hover { background: #eee; }
+  </style>
+</head>
+<body>
+  <h1>Additional Questions</h1>
+
+  <label>Country</label>
+  <div
+    id="country-trigger"
+    role="combobox"
+    aria-expanded="false"
+    tabindex="0"
+    style="border:1px solid #ccc;padding:8px;cursor:pointer;"
+  >
+    Select country
+  </div>
+  <div id="country-list" role="listbox">
+    <div role="option" data-value="us">United States</div>
+    <div role="option" data-value="uk">United Kingdom</div>
+    <div role="option" data-value="ca">Canada</div>
+  </div>
+
+  <script>
+    const trigger = document.getElementById("country-trigger");
+    const list = document.getElementById("country-list");
+    trigger.addEventListener("click", () => {
+      list.classList.toggle("open");
+      trigger.setAttribute("aria-expanded", list.classList.contains("open"));
+    });
+    list.querySelectorAll('[role="option"]').forEach((opt) => {
+      opt.addEventListener("click", () => {
+        trigger.textContent = opt.textContent;
+        list.classList.remove("open");
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Workday AI Autofill",
+  "version": "1.0.0",
+  "description": "AI-powered autofill for Workday job applications",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "https://*.myworkdayjobs.com/*",
+    "https://*.workday.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.ts",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/index.html",
+    "default_title": "Workday AI Autofill"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.myworkdayjobs.com/*",
+        "https://*.workday.com/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": ["content/main.ts"],
+      "run_at": "document_idle"
+    }
+  ]
+}

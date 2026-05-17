@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Work Experience - Workday Apply</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; }
+    input, textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+    .experience-block { border: 1px solid #eee; padding: 16px; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Work Experience</h1>
+  <p>Employment history</p>
+
+  <div id="experience-container">
+    <div class="experience-block" data-index="0">
+      <div class="field">
+        <label>Company</label>
+        <input name="company" type="text" aria-label="Company" />
+      </div>
+      <div class="field">
+        <label>Job Title</label>
+        <input name="title" type="text" aria-label="Job Title" />
+      </div>
+      <div class="field">
+        <label>Start Date</label>
+        <input name="startDate" type="text" aria-label="Start Date" />
+      </div>
+      <div class="field">
+        <label>End Date</label>
+        <input name="endDate" type="text" aria-label="End Date" />
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="add-exp">Add Work Experience</button>
+  <button type="button">Save and Continue</button>
+</body>
+</html>
